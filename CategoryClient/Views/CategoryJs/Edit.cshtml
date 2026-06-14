@@ -1,0 +1,99 @@
+﻿@model CategoryClient.Models.Category
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Category</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Id" class="control-label"></label>
+                <input asp-for="Id" class="form-control" readonly />
+                <span asp-validation-for="Id" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Lastname" class="control-label"></label>
+                <input asp-for="Lastname" class="form-control" />
+                <span asp-validation-for="Lastname" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ProductName" class="control-label"></label>
+                <input asp-for="ProductName" class="form-control" />
+                <span asp-validation-for="ProductName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="button" value="Save" class="btn btn-primary" id="updateBtn" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    <script>
+        // Get category id from URL
+        var id = @ViewBag.CategoryId;
+
+        // Load category data
+        $(document).ready(function(){
+            $.ajax({
+                url: "https://localhost:7238/api/Category/" + id,
+                type: "GET",
+                success: function(data) {
+                    $("#Id").val(data.id);
+                    $("#Name").val(data.name);
+                    $("#Lastname").val(data.lastname);
+                    $("#Email").val(data.email);
+                    $("#ProductName").val(data.productName);
+                },
+                error: function(error) {
+                    alert("Error loading category data");
+                }
+            });
+        });
+
+        // Update category
+        $("#updateBtn").click(function(){
+            var formData = {
+                id: parseInt($("#Id").val()),
+                name: $("#Name").val(),
+                lastname: $("#Lastname").val(),
+                email: $("#Email").val(),
+                productName: $("#ProductName").val()
+            };
+
+            $.ajax({
+                url: "https://localhost:7238/api/Category/" + id,
+                type: "PUT",
+                contentType: "application/json",
+                data: JSON.stringify(formData),
+                success: function() {
+                    alert("Category updated successfully");
+                    window.location.href = '@Url.Action("Index", "CategoryJs")';
+                },
+                error: function(error) {
+                    alert("Error updating category");
+                }
+            });
+        });
+    </script>
+}

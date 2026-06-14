@@ -1,0 +1,56 @@
+﻿@model CategoryClient.Models.Category
+
+<h1>Details</h1>
+
+<dl class="row">
+    <dt class="col-sm-2">Name</dt>
+    <dd class="col-sm-10">
+        <span id="Name"></span>
+    </dd>
+
+    <dt class="col-sm-2">Last Name</dt>
+    <dd class="col-sm-10">
+        <span id="Lastname"></span>
+    </dd>
+
+    <dt class="col-sm-2">Email</dt>
+    <dd class="col-sm-10">
+        <span id="Email"></span>
+    </dd>
+
+    <dt class="col-sm-2">Product Name</dt>
+    <dd class="col-sm-10">
+        <span id="ProductName"></span>
+    </dd>
+</dl>
+
+@Html.ActionLink("Edit", "Edit", new { id = ViewBag.CategoryId }) |
+<a asp-action="Index">Back to List</a>
+
+@section Scripts {
+    <script>
+        $(function () {
+            // Get ID from the model (rendered server-side)
+            // var id = ViewBag.CategoryId;
+             var id = @Html.Raw(Json.Serialize(ViewBag.CategoryId));
+
+            $.ajax({
+                url: "https://localhost:7238/api/Category/" + id,  
+                type: "GET",
+                success: function (data) {
+                    alert("API CALLED SUCCESS");
+                    // console.log(data);
+
+                    $("#Name").text( data.name);
+                    $("#Lastname").text(data.lastname);
+                    $("#Email").text(data.email);
+                    $("#ProductName").text(data.productName);
+                },
+                error: function (error) {
+                    alert("API CALLED FAILED");
+                   console.log(error);
+                }
+            });
+        });
+    </script>
+}

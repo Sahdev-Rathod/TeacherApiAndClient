@@ -1,0 +1,117 @@
+﻿@model IEnumerable<CategoryClient.Models.Category>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+
+<div id="loader" class="text-center mt-3">
+    <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+    <p>Loading Categories...</p>
+</div>
+
+<table class="table" id="categoryTable" style="display: none;">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Lastname)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ProductName)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if(Model != null && Model.Count() > 0)
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Name)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Lastname)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Email)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ProductName)
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr class="text-center bg-warning">
+                <td colspan="4">
+                    NO CATEGORIES FETCHED
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script>
+        $(function () {
+
+            $.ajax({
+                url: "https://localhost:7238/api/Category",
+                type: "GET",
+                beforeSend: function () {
+                         $("#loader").show();
+               },
+                success: function (data) {
+
+                    // alert("API CALLED SUCCESS");
+                    console.log(data);
+
+                    var rows = "";
+
+                    for (var item of data) {
+
+                        rows += "<tr>";
+                        rows += "<td>" + item.name + "</td>";
+                        rows += "<td>" + item.lastname + "</td>";
+                        rows += "<td>" + item.email + "</td>";
+                        rows += "<td>" + item.productName + "</td>";
+                        rows += "<td>";
+                        rows += "<a href='/CategoryJs/Details/" + item.id + "' class='btn btn-info btn-sm'>Details</a> ";
+                        rows += "<a href='/CategoryJs/Edit/" + item.id + "' class='btn btn-warning btn-sm'>Edit</a> ";
+                        rows += "<a href='/CategoryJs/Delete/" + item.id + "' class='btn btn-danger btn-sm'>Delete</a>";
+                        rows += "</td>";
+                        rows += "</tr>";
+                    }
+
+                    $("#categoryTable tbody").html(rows);
+                },
+                error: function (error) {
+
+                    alert("API CALLED FAILED");
+                    console.log(error);
+
+                },
+                 complete: function () {
+                    $("#loader").hide();
+                    $("#categoryTable").show();
+                }
+            });
+        });
+    </script>
+}
