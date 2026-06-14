@@ -21,6 +21,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TeacherViewModel", "Teacher
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TeacherWEBAPI", "TeacherWEBAPI\TeacherWEBAPI.csproj", "{BFD7C7D0-3DDB-4735-80D5-A8189AA1D273}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TeacherClient", "TeacherClient\TeacherClient.csproj", "{D306D1A3-5186-4BE2-B138-016FB3A90EC8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -55,6 +57,10 @@ Global
 		{BFD7C7D0-3DDB-4735-80D5-A8189AA1D273}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BFD7C7D0-3DDB-4735-80D5-A8189AA1D273}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BFD7C7D0-3DDB-4735-80D5-A8189AA1D273}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D306D1A3-5186-4BE2-B138-016FB3A90EC8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D306D1A3-5186-4BE2-B138-016FB3A90EC8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D306D1A3-5186-4BE2-B138-016FB3A90EC8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D306D1A3-5186-4BE2-B138-016FB3A90EC8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -67,6 +73,7 @@ Global
 		{C28FB4CB-D387-422E-BE46-C6A536238B00} = {6A561E9F-8CC6-4E6D-9D49-94A108D7AC46}
 		{5D492816-4A19-4BF3-AAE5-AFC2CA71ACF9} = {6A561E9F-8CC6-4E6D-9D49-94A108D7AC46}
 		{BFD7C7D0-3DDB-4735-80D5-A8189AA1D273} = {6A561E9F-8CC6-4E6D-9D49-94A108D7AC46}
+		{D306D1A3-5186-4BE2-B138-016FB3A90EC8} = {6A561E9F-8CC6-4E6D-9D49-94A108D7AC46}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {866ECE29-74CC-4C58-B438-2666192A2FE9}
